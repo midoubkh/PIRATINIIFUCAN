@@ -14,8 +14,9 @@
 ## التشغيل
 
 1. افتح `config.js` وأضف Supabase Publishable Key الخاص بالمشروع.
-2. استضف `index.html` و`config.js` معاً عبر HTTPS.
-3. فعّل Redirect URLs المناسبة في إعدادات Supabase Auth.
+2. من GitHub افتح **Settings → Pages**، ثم اختر **GitHub Actions** كمصدر للنشر.
+3. بعد تفعيل Pages، كل تحديث على فرع `main` ينشر الموقع تلقائياً عبر Workflow.
+4. فعّل Redirect URLs المناسبة في إعدادات Supabase Auth، باستعمال رابط Pages الذي يعطيه GitHub.
 
 ## الأمان
 
