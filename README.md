@@ -1,32 +1,37 @@
-# PIRATINI — LA 9DART
+# PIRATINI LA 9DART
 
-منصة جزائرية لتعلّم الأمن السيبراني من الصفر حتى المستوى المتقدم، بشرح بالدارجة الجزائرية ومختبرات تعليمية داخل بيئات مصرح بها ومعزولة.
+منصة جزائرية لتعلم الأمن السيبراني بالدارجة. تحديات، XP، Leaderboard، شارات.
 
-## الحالة الحالية
+## كيفاش تخدم
+- الموقع ملفات ثابتة (`index.html` + `config.js`) على GitHub Pages.
+- كل شيء حساس في Supabase: الـ flags محفوظة كـ hash فقط في `private.lab_flags` ولا يقراها المتصفح.
+- التحقق في دالة `submit_flag` (حد 8 محاولات في الدقيقة، تمنح XP والشارات).
+- الدوال: `submit_flag`, `get_leaderboard`, `get_my_stats`, `get_public_stats`, `set_username`.
 
-- واجهة عربية RTL ومتجاوبة للهواتف.
-- ربط Supabase للمصادقة وقراءة المسارات والوحدات والمختبرات المنشورة.
-- قاعدة البيانات الحالية تحتوي 10 مسارات و30 وحدة و70 مختبراً بحالة Draft.
-- لا يتم عرض المختبرات غير المنشورة.
-- لا يستطيع المتصفح إكمال المختبر أو منح XP؛ ذلك يتطلب تحققاً موثوقاً من الخادم.
-- تشغيل Browser/Terminal المعزول غير منشور بعد.
+## النشر
+1. ارفع هاد الملفات لـ repo (الـ workflow موجود في `.github/workflows`).
+2. Supabase ← Authentication ← URL Configuration: حط رابط الموقع في Site URL وفي Redirect URLs.
+3. Google OAuth (اختياري): فعله من Authentication ← Providers.
 
-## التشغيل
+## تحذير مهم
+**ما ترفعش `SOLUTIONS_PRIVATE.md` لـ GitHub أبداً.** فيه حلول كل التحديات. الـ workflow ينشر مجلد الـ repo كامل، فخليه برا المجلد. (`.gitignore` يمنعو كحماية إضافية.)
 
-1. افتح `config.js` وأضف Supabase Publishable Key الخاص بالمشروع.
-2. من GitHub افتح **Settings → Pages**، ثم اختر **GitHub Actions** كمصدر للنشر.
-3. بعد تفعيل Pages، كل تحديث على فرع `main` ينشر الموقع تلقائياً عبر Workflow.
-4. فعّل Redirect URLs المناسبة في إعدادات Supabase Auth، باستعمال رابط Pages الذي يعطيه GitHub.
+## إضافة تحدي جديد
+```sql
+insert into public.labs (id,module_id,title_ar,title_en,description_ar,difficulty,lab_type,xp_reward,estimated_minutes,sort_order,publication_status,category,brief_ar,artifact,hint_ar)
+values ('ctf-jdid','web-threats','عنوان','Title','وصف قصير',2,'browser',80,20,50,'published','Web','القصة','البيانات','تلميح');
+insert into private.lab_flags (lab_id, flag_hash)
+values ('ctf-jdid', extensions.digest('PIRATINI{flag_jdid}','sha256'));
+```
+(`estimated_minutes` لازم يكون ≥ 5 تقريباً.)
 
 ## الأمان
+- أسماء الـ Leaderboard هي username فقط، ما يظهر إيميل أبداً.
+- الواجهة تكتب النصوص بـ textContent فقط (ما كاين innerHTML) وتقبل روابط http/https فقط.
+- RLS مفعل، و`anon` يقرا المحتوى المنشور فقط.
 
-- استعمل Publishable/anon key فقط في الواجهة.
-- ممنوع وضع `service_role` أو أي Secret في ملفات المتصفح أو Git.
-- أبقِ المختبرات Draft إلى أن يكتمل محتواها ومحرك التشغيل المعزول والتنظيف والتحقق server-side.
-- لا تشغّل أوامر أو أهدافاً خارج المختبرات المصرح بها.
-
-## البنية
-
-- `index.html` — الواجهة والتفاعل.
-- `config.js` — إعدادات Supabase العامة.
-- `.gitignore` — ملفات محلية لا يجب رفعها.
+## المختبرات Docker
+في حزمة منفصلة `piratini-labs`. تبقى `draft` حتى تتنشر على VPS مع HTTPS، وبعدها:
+```sql
+update public.labs set lab_url='https://labs.xxx.dz/sqli', publication_status='published' where id='lab-sqli';
+```

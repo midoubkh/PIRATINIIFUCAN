@@ -3,37 +3,349 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#07110c"><title>PIRATINI — LA 9DART</title>
+<meta name="description" content="منصة جزائرية لتعلم الأمن السيبراني بالدارجة: تحديات، مسارات، Leaderboard.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#07110c;--panel:#0e1c14;--panel2:#12251a;--line:#244431;--txt:#e6f4e9;--muted:#9ab5a2;--green:#61f59a}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -20%,#143b26 0,transparent 45%),var(--bg);color:var(--txt);font:16px Tajawal,system-ui;line-height:1.7}.wrap{max-width:1100px;margin:auto;padding:16px}header{position:sticky;top:0;background:#07110cee;border-bottom:1px solid var(--line);backdrop-filter:blur(12px);z-index:2}.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.logo{font:700 18px "JetBrains Mono";color:var(--green);margin-inline-end:auto;direction:ltr}nav{display:flex;gap:7px;flex-wrap:wrap}button{font:700 15px Tajawal;border:1px solid var(--line);background:var(--panel2);color:var(--txt);padding:9px 14px;border-radius:10px;cursor:pointer}button:hover{border-color:var(--green)}button.primary{background:var(--green);color:#052111;border-color:var(--green)}button:disabled{opacity:.5;cursor:not-allowed}main{padding-block:28px 70px}.hero{padding:25px 0}.eyebrow{color:var(--green);font:700 12px "JetBrains Mono";letter-spacing:2px;direction:ltr}.hero h1{font-size:clamp(36px,7vw,64px);line-height:1.2;margin:10px 0}.hero h1 b{color:var(--green)}.muted,small{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:13px;margin-top:15px}.card{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:15px;padding:18px;min-width:0}.tag{color:var(--green);font-size:13px}.section{margin-top:34px}.section h2{margin-bottom:6px}.hidden{display:none!important}input{width:100%;padding:12px;border-radius:9px;border:1px solid var(--line);background:#08150d;color:var(--txt);font:16px Tajawal;margin:5px 0 12px}.form{max-width:430px}.stats{display:flex;gap:10px;flex-wrap:wrap}.stats .card{flex:1;min-width:110px}.num{font:700 25px "JetBrains Mono";color:var(--green)}#notice{padding:10px 13px;border-radius:9px;background:var(--panel);margin-top:12px;white-space:pre-wrap}footer{border-top:1px solid var(--line);padding:20px 0;color:var(--muted);font-size:13px}.google-btn{width:100%;margin-top:10px;background:#f8fafc;color:#17211a;border-color:#d5ded8}.auth-separator{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13px;margin:10px 0}.auth-separator:before,.auth-separator:after{content:"";height:1px;background:var(--line);flex:1}@media(max-width:640px){.top{align-items:flex-start}.logo{width:100%;margin-inline-end:0}nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:8px}nav button{width:100%;padding:10px 6px;font-size:16px}}
+:root{color-scheme:dark;--bg:#07110c;--panel:#0e1c14;--panel2:#12251a;--line:#244431;--txt:#e6f4e9;--muted:#9ab5a2;--green:#61f59a;--red:#ff6b6b;--amber:#ffd166}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 80% -20%,#143b26 0,transparent 45%),var(--bg);color:var(--txt);font:16px Tajawal,system-ui,sans-serif;line-height:1.7}
+.wrap{max-width:1100px;margin:auto;padding:16px}
+a{color:var(--green)}
+header{position:sticky;top:0;background:#07110cee;border-bottom:1px solid var(--line);backdrop-filter:blur(12px);z-index:2}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font:700 18px "JetBrains Mono",monospace;color:var(--green);margin-inline-end:auto;direction:ltr;text-decoration:none}
+.logo span{color:var(--txt)}
+nav{display:flex;gap:7px;flex-wrap:wrap}
+button,.btn{font:700 15px Tajawal,sans-serif;border:1px solid var(--line);background:var(--panel2);color:var(--txt);padding:9px 14px;border-radius:10px;cursor:pointer;text-decoration:none;display:inline-block}
+button:hover,.btn:hover{border-color:var(--green)}
+nav a.btn[aria-current="page"]{border-color:var(--green);color:var(--green)}
+.primary{background:var(--green);color:#052111;border-color:var(--green)}
+button:disabled{opacity:.5;cursor:not-allowed}
+:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+main{padding-block:28px 70px;min-height:70vh}
+.eyebrow{color:var(--green);font:700 12px "JetBrains Mono",monospace;letter-spacing:2px;direction:ltr}
+h1{font-size:clamp(32px,7vw,60px);line-height:1.25;margin:10px 0}
+h1 b{color:var(--green)}
+h2{margin:0 0 6px}
+.muted,small{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:13px;margin-top:15px}
+.card{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:15px;padding:18px;min-width:0}
+a.card{display:block;color:inherit;text-decoration:none}
+a.card:hover{border-color:var(--green)}
+.card h3{margin:0 0 6px;font-size:18px}
+.pill{display:inline-block;font:700 12px "JetBrains Mono",monospace;direction:ltr;padding:2px 9px;border-radius:99px;border:1px solid var(--line);color:var(--muted);margin-inline-end:6px}
+.pill.xp{color:var(--green);border-color:#2f6a47}
+.pill.done{background:var(--green);color:#052111;border-color:var(--green)}
+.pill.d1{color:#8bd5ff}.pill.d2{color:var(--green)}.pill.d3{color:var(--amber)}.pill.d4{color:var(--red)}
+.section{margin-top:34px}
+.term{background:#050d09;border:1px solid var(--line);border-radius:12px;padding:16px;font:500 14px "JetBrains Mono",monospace;direction:ltr;text-align:left;min-height:150px;white-space:pre-wrap;overflow:hidden}
+.term .p{color:var(--green)}.term .c{display:inline-block;width:9px;height:1em;background:var(--green);vertical-align:-2px;animation:b 1s steps(1) infinite}
+@keyframes b{50%{opacity:0}}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.stats .card{flex:1;min-width:120px}
+.num{font:700 26px "JetBrains Mono",monospace;color:var(--green);direction:ltr}
+input,select{width:100%;padding:12px;border-radius:9px;border:1px solid var(--line);background:#08150d;color:var(--txt);font:16px Tajawal,sans-serif;margin:5px 0 12px}
+input.mono{font-family:"JetBrains Mono",monospace;direction:ltr;text-align:left}
+label{font-weight:700;font-size:14px}
+.form{max-width:440px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1;min-width:140px}
+.row>.fit{flex:0 0 auto;min-width:0}
+pre.art{background:#050d09;border:1px solid var(--line);border-radius:12px;padding:16px;overflow:auto;max-height:420px;direction:ltr;text-align:left;font:500 13px/1.55 "JetBrains Mono",monospace;margin:10px 0;white-space:pre}
+.msg{padding:11px 14px;border-radius:10px;background:var(--panel);margin-top:12px;border:1px solid var(--line);white-space:pre-wrap}
+.msg.ok{border-color:var(--green);color:var(--green)}.msg.bad{border-color:var(--red);color:var(--red)}.msg.warn{border-color:var(--amber);color:var(--amber)}
+table{width:100%;border-collapse:collapse;margin-top:14px}
+th,td{padding:10px 12px;text-align:start;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-size:13px}
+td.n{font-family:"JetBrains Mono",monospace;direction:ltr;text-align:left}
+tr.me td{background:#12251a;color:var(--green)}
+.tablewrap{overflow-x:auto}
+details{margin-top:10px}summary{cursor:pointer;color:var(--green)}
+.mods{padding-inline-start:0;list-style:none;margin:10px 0 0}
+.mods li{padding:8px 0;border-top:1px solid var(--line)}
+.mods a{display:flex;justify-content:space-between;gap:8px;text-decoration:none;color:var(--txt)}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:12px}
+.badge{padding:14px;border:1px dashed var(--line);border-radius:12px;text-align:center;color:var(--muted)}
+.badge.on{border:1px solid var(--green);color:var(--green);background:#0e2418}
+.bar{height:8px;background:#0a160f;border:1px solid var(--line);border-radius:9px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:var(--green)}
+.hidden{display:none!important}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
+.chips button[aria-pressed="true"]{background:var(--green);color:#052111;border-color:var(--green)}
+.back{display:inline-block;margin-bottom:12px;color:var(--muted);text-decoration:none}
+.google-btn{width:100%;margin-top:10px;background:#f8fafc;color:#17211a;border-color:#d5ded8}
+.sep{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13px;margin:10px 0}
+.sep:before,.sep:after{content:"";height:1px;background:var(--line);flex:1}
+dl.gl dt{font:700 16px "JetBrains Mono",monospace;color:var(--green);direction:ltr;text-align:left}
+dl.gl dd{margin:2px 0 14px}
+footer{border-top:1px solid var(--line);padding:20px 0;color:var(--muted);font-size:13px}
+@media(max-width:640px){.top{align-items:flex-start}.logo{width:100%;margin-inline-end:0}nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;gap:8px}nav a.btn{text-align:center;padding:10px 4px;font-size:15px}}
+@media(prefers-reduced-motion:reduce){.term .c{animation:none}*{scroll-behavior:auto!important}}
 </style></head>
 <body>
-<header><div class="wrap top"><div class="logo">PIRATINI<span style="color:#e6f4e9"> / LA 9DART</span></div><nav><button data-view="home">الرئيسية</button><button data-view="curriculum">المسارات</button><button data-view="labs">المختبرات</button><button data-view="dashboard">حسابي</button><button id="logout" class="hidden">خروج</button></nav></div></header>
-<main class="wrap">
-<section id="home" class="view"><div class="hero"><div class="eyebrow">CYBERSECURITY ACADEMY · DZ</div><h1>تعلم الأمن السيبراني<br><b>من الصفر حتى الاحتراف</b></h1><p class="muted">تعلّم بالدارجة الجزائرية، طبّق داخل مختبرات آمنة، وطور مهاراتك خطوة بخطوة.</p><button class="primary" data-view="curriculum">اكتشف المسارات</button></div><div class="grid"><article class="card"><h3>10 مسارات</h3><p class="muted">من Linux والشبكات إلى الأمن الدفاعي والاستجابة للحوادث.</p></article><article class="card"><h3>30 وحدة تعليمية</h3><p class="muted">محتوى مرتب تدريجياً للمبتدئ والمتوسط والمتقدم.</p></article><article class="card"><h3>70 مختبراً</h3><p class="muted">Browser وTerminal داخل بيئات تدريب مصرح بها.</p></article></div></section>
-<section id="curriculum" class="view hidden"><h2>المسارات التعليمية</h2><p class="muted">المحتوى المنشور فقط يظهر هنا.</p><div id="tracks" class="grid"></div></section>
-<section id="labs" class="view hidden"><h2>المختبرات</h2><p class="muted">المختبرات تبقى مخفية حتى يتم تجهيزها ونشرها بأمان.</p><div id="labList" class="grid"></div></section>
-<section id="dashboard" class="view hidden"><h2>لوحة المتعلم</h2><div id="auth" class="card form"><h3>دخول / إنشاء حساب</h3><label>البريد الإلكتروني</label><input id="email" type="email" autocomplete="email"><label>كلمة السر</label><input id="password" type="password" autocomplete="current-password"><button id="google" class="google-btn" type="button">🌐 المتابعة باستخدام Google</button><div class="auth-separator">أو بالبريد الإلكتروني</div><button id="signin" class="primary">دخول</button> <button id="signup">إنشاء حساب</button><p class="muted">استعمل بريداً تملكه وكلمة سر قوية.</p></div><div id="dash" class="hidden"><h3 id="welcome"></h3><div class="stats"><div class="card"><small>مختبرات بدأت</small><div id="started" class="num">0</div></div><div class="card"><small>مختبرات مكتملة</small><div id="completed" class="num">0</div></div><div class="card"><small>XP</small><div class="num">0</div></div></div><p class="muted">نقاط XP لا تُمنح إلا بعد تحقق الحل من الخادم.</p></div></section>
-<div id="notice" role="status">مرحبا بك في PIRATINI.</div>
-</main><footer><div class="wrap">PIRATINI — تعلّم مسؤول، مختبرات مصرح بها فقط.</div></footer>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script>
+<header><div class="wrap top"><a class="logo" href="#/">PIRATINI<span> / LA 9DART</span></a>
+<nav id="nav"><a class="btn" href="#/" data-r="home">الرئيسية</a><a class="btn" href="#/paths" data-r="paths">المسارات</a><a class="btn" href="#/challenges" data-r="challenges">التحديات</a><a class="btn" href="#/leaderboard" data-r="leaderboard">الترتيب</a><a class="btn" href="#/glossary" data-r="glossary">القاموس</a><a class="btn" href="#/account" data-r="account">حسابي</a></nav></div></header>
+<main class="wrap" id="app" tabindex="-1"></main>
+<footer><div class="wrap">PIRATINI — تعلّم مسؤول، تحديات ومختبرات مصرح بها فقط. ما تجربش حتى حاجة على نظام ما تملكوش.</div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
 <script>
 (()=>{"use strict";
-const $=id=>document.getElementById(id),note=(s)=>$("notice").textContent=s;
-let db=null,session=null;
+const app=document.getElementById("app");
 const cfg=window.PIRATINI_CONFIG||{};
-if(window.supabase&&cfg.SUPABASE_URL&&cfg.SUPABASE_PUBLISHABLE_KEY&&!cfg.SUPABASE_PUBLISHABLE_KEY.includes("PASTE_"))db=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_PUBLISHABLE_KEY);
-function view(id){document.querySelectorAll(".view").forEach(x=>x.classList.toggle("hidden",x.id!==id));if(id==="curriculum")loadTracks();if(id==="labs")loadLabs();if(id==="dashboard")loadDashboard()}
-document.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>view(b.dataset.view)));
-function authUi(){ $("auth").classList.toggle("hidden",!!session);$("dash").classList.toggle("hidden",!session);$("logout").classList.toggle("hidden",!session);}
-async function sign(mode){if(!db){note("أضف Supabase Publishable Key في config.js أولاً.");return}const email=$("email").value.trim(),password=$("password").value;if(!email||password.length<8){note("أدخل بريداً صحيحاً وكلمة سر من 8 أحرف على الأقل.");return}const r=mode==="up"?await db.auth.signUp({email,password}):await db.auth.signInWithPassword({email,password});if(r.error){note("تعذر إتمام العملية: "+r.error.message);return}session=r.data.session;authUi();note(mode==="up"&&!session?"تفقد بريدك لتأكيد الحساب.":"تم تسجيل الدخول.");loadDashboard()}
-async function signWithGoogle(){if(!db){note("خدمة تسجيل Google غير مربوطة حالياً.");return}note("نحوّلك إلى Google لإتمام الدخول بأمان…");const {error}=await db.auth.signInWithOAuth({provider:"google",options:{redirectTo:window.location.origin+window.location.pathname}});if(error)note("تعذر بدء تسجيل Google: "+error.message)}
-$("google").onclick=signWithGoogle;
-$("signin").onclick=()=>sign("in");$("signup").onclick=()=>sign("up");$("logout").onclick=async()=>{await db?.auth.signOut();session=null;authUi();note("تم تسجيل الخروج.")};
-async function loadTracks(){const box=$("tracks");box.replaceChildren();if(!db){note("أضف إعدادات Supabase في config.js.");return}const [a,b,c]=await Promise.all([db.from("learning_tracks").select("id,title_ar,title_en,description_ar,sort_order").eq("publication_status","published").order("sort_order"),db.from("learning_modules").select("id,track_id,title_ar,title_en,sort_order").order("sort_order"),db.from("labs").select("id,module_id").eq("publication_status","published")]);if(a.error||b.error||c.error){note("تعذر تحميل المسارات. راجع إعدادات Supabase وسياسات RLS.");return}for(const t of a.data){const card=document.createElement("article");card.className="card";const h=document.createElement("h3");h.textContent=t.title_ar+" · "+t.title_en;const p=document.createElement("p");p.className="muted";p.textContent=t.description_ar||"";const mods=b.data.filter(m=>m.track_id===t.id),n=c.data.filter(l=>mods.some(m=>m.id===l.module_id)).length;const details=document.createElement("details");details.style.marginTop="12px";const summary=document.createElement("summary");summary.textContent=mods.length+" وحدات تعليمية · "+n+" مختبرات منشورة";summary.style.cursor="pointer";summary.style.color="var(--green)";const list=document.createElement("ol");list.style.paddingInlineStart="22px";for(const m of mods.sort((x,y)=>x.sort_order-y.sort_order)){const li=document.createElement("li");li.textContent=m.title_ar+" · "+m.title_en;list.append(li)}details.append(summary,list);card.append(h,p,details);box.append(card)}note(a.data.length+" مسارات منشورة.")}
-async function loadLabs(){const box=$("labList");box.replaceChildren();if(!db){note("أضف إعدادات Supabase في config.js.");return}const r=await db.from("labs").select("id,title_ar,title_en,description_ar,difficulty,lab_type,estimated_minutes").eq("publication_status","published").order("sort_order");if(r.error){note("تعذر تحميل المختبرات.");return}if(!r.data.length){note("حالياً مازال ما نشرنا حتى مختبر. المختبرات الـ70 باقية Draft حتى يجهز محتواها ومحرك التشغيل الآمن.");return}for(const l of r.data){const card=document.createElement("article");card.className="card";const h=document.createElement("h3");h.textContent=l.title_ar+" · "+l.title_en;const p=document.createElement("p");p.textContent=l.description_ar||"";const s=document.createElement("small");s.textContent=l.lab_type+" · "+l.difficulty+" · "+l.estimated_minutes+" دقيقة";card.append(h,p,s);box.append(card)}note(r.data.length+" مختبر منشور.")}
-async function loadDashboard(){authUi();if(!session){note("سجل الدخول لمتابعة تقدمك.");return}const [p,u]=await Promise.all([db.from("lab_progress").select("status").eq("user_id",session.user.id),db.from("profiles").select("display_name,username").eq("id",session.user.id).maybeSingle()]);if(p.error){note("تعذر تحميل تقدمك.");return}const rows=p.data||[];$("welcome").textContent="مرحبا "+((u.data&&(u.data.display_name||u.data.username))||"بطل")+"، واصل التعلم!";$("started").textContent=rows.filter(x=>x.status==="in_progress").length;$("completed").textContent=rows.filter(x=>x.status==="completed").length}
-async function boot(){if(!db){authUi();note("الواجهة جاهزة. أضف Supabase Publishable Key داخل config.js لربط الحسابات.");return}const r=await db.auth.getSession();session=r.data.session;authUi();db.auth.onAuthStateChange((_e,s)=>{session=s;authUi()})}
-boot();
+let db=null;
+if(window.supabase&&cfg.SUPABASE_URL&&cfg.SUPABASE_PUBLISHABLE_KEY&&!cfg.SUPABASE_PUBLISHABLE_KEY.includes("PASTE_"))
+  db=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_PUBLISHABLE_KEY);
+
+/* ---------- helpers (textContent only) ---------- */
+function h(tag,attrs,...kids){const e=document.createElement(tag);
+  for(const[k,v]of Object.entries(attrs||{})){if(v==null||v===false)continue;
+    if(k==="class")e.className=v;else if(k.startsWith("on"))e.addEventListener(k.slice(2),v);else e.setAttribute(k,v===true?"":v);}
+  for(const c of kids.flat()){if(c==null||c===false)continue;e.append(c.nodeType?c:document.createTextNode(String(c)));}
+  return e}
+const safeUrl=u=>{try{const x=new URL(u);return(x.protocol==="https:"||x.protocol==="http:")?x.href:null}catch{return null}};
+const DIFF={1:"سهل",2:"متوسط",3:"صعب",4:"خبير"};
+const pillDiff=d=>h("span",{class:"pill d"+d},DIFF[d]||d);
+
+/* ---------- state ---------- */
+const S={session:null,tracks:[],mods:[],labs:[],prog:{},loaded:false,stats:null,profile:null,me:null};
+const labById=id=>S.labs.find(l=>l.id===id);
+const done=id=>S.prog[id]==="completed";
+
+async function loadContent(){
+  if(!db)return;
+  const[a,b,c]=await Promise.all([
+    db.from("learning_tracks").select("id,title_ar,title_en,description_ar,sort_order").eq("publication_status","published").order("sort_order"),
+    db.from("learning_modules").select("id,track_id,title_ar,title_en,sort_order").order("sort_order"),
+    db.from("labs").select("id,module_id,title_ar,title_en,description_ar,difficulty,lab_type,xp_reward,estimated_minutes,sort_order,category,brief_ar,artifact,hint_ar,lab_url").eq("publication_status","published").order("sort_order")]);
+  if(a.error||b.error||c.error){S.loaded=false;return}
+  S.tracks=a.data;S.mods=b.data;S.labs=c.data;S.loaded=true;
+}
+async function loadMine(){
+  S.prog={};S.me=null;S.profile=null;
+  if(!db||!S.session)return;
+  const uid=S.session.user.id;
+  const[p,m,u]=await Promise.all([db.from("lab_progress").select("lab_id,status").eq("user_id",uid),db.rpc("get_my_stats"),db.from("profiles").select("username,display_name").eq("id",uid).maybeSingle()]);
+  if(!p.error)for(const r of p.data)S.prog[r.lab_id]=r.status;
+  if(!m.error)S.me=m.data;
+  if(!u.error)S.profile=u.data;
+}
+
+/* ---------- router ---------- */
+const routes={home,paths,path:pathView,challenges,lab:labView,leaderboard,glossary,account};
+async function route(){
+  const raw=(location.hash||"#/").replace(/^#\/?/,"");
+  const[name,arg]=raw.split("/");const key=name||"home";
+  const fn=routes[key]||home;
+  document.querySelectorAll("#nav a").forEach(a=>{const r=a.dataset.r;const on=r===key||(r==="paths"&&key==="path")||(r==="challenges"&&key==="lab");on?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current")});
+  app.replaceChildren(h("p",{class:"muted"},"…"));
+  try{const node=await fn(decodeURIComponent(arg||""));app.replaceChildren(node);}
+  catch(e){app.replaceChildren(h("div",{class:"msg bad"},"صرات مشكلة في التحميل. جرب تعاود تحمل الصفحة."))}
+  window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",route);
+
+const needDb=()=>h("div",{class:"msg warn"},"Supabase مازال ما رابطش. زيد المفاتيح في config.js.");
+const needContent=()=>h("div",{class:"msg bad"},"ما قدرناش نحملو المحتوى. تأكد من الانترنت وعاود.");
+
+/* ---------- home ---------- */
+const TERM_LINES=[["whoami","hacker_dz"],["nmap -sV 10.0.0.5","22/tcp open ssh · 80/tcp open http"],["echo UElSQVRJTkk= | base64 -d","PIRATINI"],["cat flag.txt","PIRATINI{...}  ← جيبو انت"]];
+async function home(){
+  const pub=db?await db.rpc("get_public_stats"):{};
+  const st=(pub&&pub.data)||null;
+  const term=h("div",{class:"term","aria-hidden":"true"});
+  const wrap=h("section",{},
+    h("div",{class:"eyebrow"},"CYBERSECURITY ACADEMY · DZ"),
+    h("h1",{},"تعلم الأمن السيبراني",h("br"),h("b",{},"بالدارجة، من الصفر")),
+    h("p",{class:"muted"},"تحديات حقيقية تحلها بيدك، flags يتحقق منها السيرفر، XP وترتيب. كل شيء مصرح به وآمن."),
+    h("div",{class:"row"},h("a",{class:"btn primary fit",href:"#/challenges"},"ابدأ أول تحدي"),h("a",{class:"btn fit",href:"#/paths"},"شوف المسارات")),
+    h("div",{class:"section"},term),
+    h("div",{class:"stats"},
+      ...[["tracks","مسارات"],["modules","وحدات"],["labs","تحدي"],["xp_total","XP كاين"],["players","لاعبين"]].map(([k,t])=>h("div",{class:"card"},h("small",{},t),h("div",{class:"num"},st?String(st[k]):"—")))));
+  // terminal typing (static if reduced motion)
+  const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const full=TERM_LINES.map(([c,o])=>["$ "+c,o]);
+  const render=(n)=>{term.replaceChildren();let left=n;for(const[c,o]of full){const cs=c.slice(0,Math.max(0,left));left-=c.length;term.append(h("span",{class:"p"},cs.slice(0,2)),cs.slice(2));if(left>0){term.append("\n"+o+"\n");left-=o.length>0?1:0}else break}
+    term.append(h("span",{class:"c"}))};
+  if(reduce)render(1e4);else{let n=0;const t=setInterval(()=>{if(!term.isConnected){clearInterval(t);return}n+=2;render(n);if(n>260)clearInterval(t)},45)}
+  return wrap}
+
+/* ---------- paths ---------- */
+function labRow(l){return h("li",{},h("a",{href:"#/lab/"+encodeURIComponent(l.id)},h("span",{},(done(l.id)?"✓ ":"")+l.title_ar),h("span",{},pillDiff(l.difficulty),h("span",{class:"pill xp"},l.xp_reward+" XP"))))}
+async function paths(){
+  if(!db)return needDb();if(!S.loaded)return needContent();
+  const box=h("div",{class:"grid"});
+  for(const t of S.tracks){
+    const ms=S.mods.filter(m=>m.track_id===t.id);const ls=S.labs.filter(l=>ms.some(m=>m.id===l.module_id));
+    const dn=ls.filter(l=>done(l.id)).length;
+    box.append(h("a",{class:"card",href:"#/path/"+encodeURIComponent(t.id)},h("h3",{},t.title_ar),h("small",{dir:"ltr"},t.title_en),h("p",{class:"muted"},t.description_ar||""),
+      h("small",{},ms.length+" وحدات · "+ls.length+" تحدي"+(S.session?" · "+dn+" محلول":"")),
+      h("div",{class:"bar"},h("i",{style:"width:"+(ls.length?Math.round(dn/ls.length*100):0)+"%"}))));
+  }
+  return h("section",{},h("h2",{},"المسارات"),h("p",{class:"muted"},"اختار مسار وابدأ. المسارات اللي مازال ما فيهاش تحديات تجي قريب."),box)}
+async function pathView(id){
+  if(!db)return needDb();if(!S.loaded)return needContent();
+  const t=S.tracks.find(x=>x.id===id);if(!t)return h("div",{class:"msg bad"},"المسار ما كايناش.");
+  const sec=h("section",{},h("a",{class:"back",href:"#/paths"},"← كل المسارات"),h("h2",{},t.title_ar),h("p",{class:"muted"},t.description_ar||""));
+  for(const m of S.mods.filter(m=>m.track_id===id)){
+    const ls=S.labs.filter(l=>l.module_id===m.id);
+    sec.append(h("div",{class:"card section"},h("h3",{},m.title_ar+" · "+m.title_en),ls.length?h("ul",{class:"mods"},ls.map(labRow)):h("small",{},"تحديات هاد الوحدة تجي قريب.")));
+  }
+  return sec}
+
+/* ---------- challenges ---------- */
+let filt={cat:"",q:"",diff:0};
+async function challenges(){
+  if(!db)return needDb();if(!S.loaded)return needContent();
+  const cats=[...new Set(S.labs.map(l=>l.category).filter(Boolean))].sort();
+  const list=h("div",{class:"grid"});const chips=h("div",{class:"chips"});
+  const draw=()=>{
+    list.replaceChildren();
+    const q=filt.q.trim().toLowerCase();
+    const rows=S.labs.filter(l=>(!filt.cat||l.category===filt.cat)&&(!filt.diff||l.difficulty===filt.diff)&&(!q||(l.title_ar+" "+l.title_en+" "+(l.description_ar||"")).toLowerCase().includes(q)));
+    if(!rows.length)list.append(h("p",{class:"muted"},"ما لقينا حتى تحدي بهاد الفلتر."));
+    for(const l of rows)list.append(h("a",{class:"card",href:"#/lab/"+encodeURIComponent(l.id)},
+      h("div",{},h("span",{class:"pill"},l.category||"Lab"),pillDiff(l.difficulty),done(l.id)&&h("span",{class:"pill done"},"✓")),
+      h("h3",{style:"margin-top:10px"},l.title_ar),h("p",{class:"muted"},l.description_ar||""),h("span",{class:"pill xp"},l.xp_reward+" XP")));
+    chips.replaceChildren(...["",...cats].map(c=>h("button",{"aria-pressed":String(filt.cat===c),onclick:()=>{filt.cat=c;draw()}},c||"الكل")),
+      ...[0,1,2,3,4].map(d=>h("button",{"aria-pressed":String(filt.diff===d),onclick:()=>{filt.diff=d;draw()}},d?DIFF[d]:"كل المستويات")));
+  };
+  const search=h("input",{type:"search","aria-label":"بحث",placeholder:"قلب على تحدي…",value:filt.q,oninput:e=>{filt.q=e.target.value;draw()}});
+  draw();
+  const solved=S.labs.filter(l=>done(l.id)).length;
+  return h("section",{},h("h2",{},"التحديات"),h("p",{class:"muted"},S.labs.length+" تحدي"+(S.session?" · حليت "+solved:" · سجل الدخول باش يتحسبولك الـXP")),search,chips,list)}
+
+/* ---------- lab ---------- */
+function copyBtn(getText){const b=h("button",{type:"button"},"نسخ");b.onclick=async()=>{try{await navigator.clipboard.writeText(getText());b.textContent="تم النسخ ✓"}catch{b.textContent="ما نسخش"}setTimeout(()=>b.textContent="نسخ",1500)};return b}
+async function labView(id){
+  if(!db)return needDb();if(!S.loaded)return needContent();
+  const l=labById(id);if(!l)return h("div",{class:"msg bad"},"التحدي ما كاينش.");
+  const sec=h("section",{},h("a",{class:"back",href:"#/challenges"},"← كل التحديات"),
+    h("div",{},h("span",{class:"pill"},l.category||"Lab"),pillDiff(l.difficulty),h("span",{class:"pill xp"},l.xp_reward+" XP"),h("span",{class:"pill"},l.estimated_minutes+" د"),done(id)&&h("span",{class:"pill done"},"✓ محلول")),
+    h("h2",{style:"margin-top:10px"},l.title_ar),h("small",{dir:"ltr"},l.title_en));
+  const body=h("div",{class:"card section"});
+  if(l.brief_ar)body.append(h("p",{style:"white-space:pre-wrap"},l.brief_ar));
+  if(l.artifact){body.append(h("div",{class:"row"},h("strong",{class:"fit"},"البيانات"),copyBtn(()=>l.artifact)),h("pre",{class:"art",tabindex:"0"},l.artifact))}
+  const u=l.lab_url&&safeUrl(l.lab_url);
+  if(u)body.append(h("a",{class:"btn primary",href:u,target:"_blank",rel:"noopener noreferrer"},"افتح المختبر"));
+  if(l.hint_ar){const d=h("details",{},h("summary",{},"محتاج تلميح؟"),h("p",{class:"muted"},l.hint_ar));body.append(d)}
+  sec.append(body);
+  const out=h("div",{role:"status"});
+  const inp=h("input",{class:"mono",id:"flag",placeholder:"PIRATINI{...}",autocomplete:"off",spellcheck:"false",maxlength:"200"});
+  const btn=h("button",{class:"primary",type:"submit"},"تحقق");
+  const form=h("form",{class:"card section"},h("label",{for:"flag"},"الـ flag تاعك"),inp,btn,out);
+  form.addEventListener("submit",async e=>{e.preventDefault();
+    if(!S.session){out.replaceChildren(h("div",{class:"msg warn"},"سجل الدخول أولاً باش تتحسب النقاط. ",h("a",{href:"#/account"},"دخول / حساب جديد")));return}
+    const v=inp.value.trim();if(!v)return;btn.disabled=true;
+    const r=await db.rpc("submit_flag",{p_lab:id,p_flag:v});btn.disabled=false;
+    if(r.error){out.replaceChildren(h("div",{class:"msg bad"},"صرات مشكلة. عاود بعد شوية."));return}
+    const d=r.data||{};
+    const M={wrong:["bad","غالط. عاود شوف الخطوات."],slow:["warn","بزربة! بزاف محاولات. استنى دقيقة."],already:["ok","حليتو من قبل ✓"],missing:["bad","هاد التحدي مازال ما تجهزش."],auth:["warn","لازم تسجل الدخول."]};
+    if(d.status==="correct"){out.replaceChildren(h("div",{class:"msg ok"},"صحيح! +"+d.xp+" XP — المجموع "+d.total));S.prog[id]="completed";await loadMine()}
+    else{const m=M[d.status]||["bad","نتيجة غير معروفة."];out.replaceChildren(h("div",{class:"msg "+m[0]},m[1]))}
+  });
+  sec.append(form);return sec}
+
+/* ---------- leaderboard ---------- */
+async function leaderboard(){
+  if(!db)return needDb();
+  const r=await db.rpc("get_leaderboard");
+  if(r.error)return h("div",{class:"msg bad"},"ما قدرناش نحملو الترتيب.");
+  const myName=S.profile&&S.profile.username;
+  const tb=h("tbody");
+  for(const x of r.data)tb.append(h("tr",{class:myName&&x.name===myName?"me":""},h("td",{class:"n"},"#"+x.rank),h("td",{},x.name),h("td",{class:"n"},x.xp+" XP"),h("td",{class:"n"},String(x.solved))));
+  return h("section",{},h("h2",{},"الترتيب"),h("p",{class:"muted"},"يظهر اسم المستخدم فقط، ما يظهرش الإيميل أبداً."),
+    r.data.length?h("div",{class:"tablewrap"},h("table",{},h("thead",{},h("tr",{},h("th",{},"#"),h("th",{},"اللاعب"),h("th",{},"XP"),h("th",{},"محلول"))),tb)):h("div",{class:"msg"},"مازال ما كاين حتى لاعب. كون الأول!"))}
+
+/* ---------- glossary ---------- */
+const GL=[
+["Flag","الدليل اللي تلقاه في التحدي (PIRATINI{...}) وتدخلو باش تثبت أنك حليت."],
+["CTF","Capture The Flag: مسابقة فيها تحديات أمنية، كل تحدي يعطيك flag."],
+["Pentest","اختبار اختراق مصرح به: تهاجم نظام بإذن صاحبو باش تلقى الثغرات قبل المجرمين."],
+["Red Team / Blue Team","Red يهاجم، Blue يدافع ويكشف. Purple يجمعهم."],
+["Vulnerability","ثغرة: ضعف في النظام يقدر يستغلو مهاجم."],
+["Exploit","الطريقة أو الكود اللي يستغل الثغرة."],
+["Payload","الجزء من الهجوم اللي ينفذ الفعل المطلوب بعد الاستغلال."],
+["SQL Injection","تدخل أوامر SQL في خانة إدخال والتطبيق ينفذها بدل ما يعتبرها نص."],
+["XSS","تحقن JavaScript في صفحة ويتنفذ عند الضحية."],
+["IDOR","تبدل رقم في الرابط (id) وتشوف بيانات ناس آخرين لأن السيرفر ما يتحققش من الصلاحية."],
+["Hash","بصمة ثابتة من نص (SHA-256 مثلاً). ما ترجعش للأصل، لكن تتخمن بالقوة."],
+["Base64","ترميز (مش تشفير) يحول البيانات لحروف عادية. أي واحد يفكو."],
+["Encryption","تشفير: يحمي المعلومة بمفتاح، بلا المفتاح ما تتقراش."],
+["XOR","عملية بت تستعمل في التشفير البسيط، تطبقها مرتين بنفس المفتاح ترجع للأصل."],
+["JWT","توكن يحمل معلومات المستخدم وموقع بتوقيع. تقراه بسهولة، لكن التوقيع يحميه من التعديل."],
+["Port","باب في الجهاز لخدمة معينة (80 للويب، 22 لـ SSH)."],
+["Nmap","أداة تفحص البورتات والخدمات المفتوحة في جهاز."],
+["DNS","نظام يترجم اسم الموقع لعنوان IP."],
+["Subnet","شبكة فرعية، تتحدد بـ CIDR مثل /24."],
+["Phishing","رسالة مزورة تخدعك باش تعطي كلمة السر أو تفتح رابط خبيث."],
+["Malware","برنامج خبيث (فيروس، فدية، ديدان…)."],
+["C2","سيرفر التحكم اللي البرنامج الخبيث يتصل بيه باش ياخذ الأوامر."],
+["Beaconing","اتصال منتظم بفترات ثابتة من البرنامج الخبيث للـ C2."],
+["SUID","صلاحية في Linux تخلي الملف يتنفذ بصلاحيات مالكو. خطيرة إذا استعملت غلط."],
+["CVSS","مقياس من 0 لـ 10 يقيس خطورة الثغرة."],
+["Forensics","تحليل الأدلة الرقمية (ملفات، سجلات، صور) باش تفهم واش صرا."],
+["Magic Bytes","أول بايتات في الملف تحدد نوعو (مثلاً %PDF)."],
+["SIEM","نظام يجمع السجلات ويطلق تنبيهات."],
+["MFA","التحقق بخطوتين: كلمة السر + حاجة ثانية."]];
+async function glossary(){
+  const dl=h("dl",{class:"gl"});
+  const draw=q=>{dl.replaceChildren();q=q.trim().toLowerCase();for(const[t,d]of GL)if(!q||(t+d).toLowerCase().includes(q))dl.append(h("dt",{},t),h("dd",{},d))};
+  draw("");
+  return h("section",{},h("h2",{},"قاموس المصطلحات"),h("p",{class:"muted"},"المصطلحات التقنية تبقى بالإنجليزية والشرح بالدارجة."),h("input",{type:"search","aria-label":"بحث في القاموس",placeholder:"قلب على مصطلح…",oninput:e=>draw(e.target.value)}),dl)}
+
+/* ---------- account ---------- */
+const USERNAME_RE=/^[A-Za-z0-9_]{3,20}$/;
+async function account(){
+  if(!db)return needDb();
+  if(!S.session)return authForm();
+  await loadMine();
+  const rows=await db.from("badges").select("id,title_ar,description_ar,xp_required").order("xp_required");
+  const mine=await db.from("user_badges").select("badge_id").eq("user_id",S.session.user.id);
+  const have=new Set((mine.data||[]).map(x=>x.badge_id));
+  const me=S.me||{xp:0,solved:0,rank:null,players:0};
+  const name=S.profile&&S.profile.username;
+  const sec=h("section",{},h("h2",{},"مرحبا "+(name||(S.profile&&S.profile.display_name)||"بطل")),
+    h("div",{class:"stats"},...[["XP",me.xp],["محلول",me.solved],["الترتيب",me.rank?("#"+me.rank):"—"]].map(([t,v])=>h("div",{class:"card"},h("small",{},t),h("div",{class:"num"},String(v))))));
+  if(!name){
+    const msg=h("div",{role:"status"});const inp=h("input",{class:"mono",maxlength:"20",autocomplete:"username","aria-label":"اسم المستخدم"});
+    const f=h("form",{class:"card section form"},h("h3",{},"اختار اسم المستخدم"),h("p",{class:"muted"},"هو اللي يبان في الترتيب. 3 إلى 20 حرف، أرقام أو _"),inp,h("button",{class:"primary",type:"submit"},"احفظ"),msg);
+    f.addEventListener("submit",async e=>{e.preventDefault();const v=inp.value.trim();if(!USERNAME_RE.test(v)){msg.replaceChildren(h("div",{class:"msg bad"},"اسم غير صالح."));return}
+      const r=await db.rpc("set_username",{p_username:v});const s=r.data&&r.data.status;
+      if(s==="ok"){route()}else msg.replaceChildren(h("div",{class:"msg bad"},s==="taken"?"الاسم مأخوذ.":"اسم غير صالح."))});
+    sec.append(f)}
+  sec.append(h("h3",{class:"section"},"الشارات"),h("div",{class:"badges"},...((rows.data||[]).map(b=>h("div",{class:"badge"+(have.has(b.id)?" on":"")},h("strong",{},b.title_ar),h("br"),h("small",{},b.xp_required+" XP"))))));
+  sec.append(h("div",{class:"section"},h("button",{onclick:async()=>{await db.auth.signOut()}},"تسجيل الخروج")));
+  return sec}
+function authForm(){
+  const msg=h("div",{role:"status"});
+  const em=h("input",{type:"email",id:"em",autocomplete:"email",class:"mono"});
+  const pw=h("input",{type:"password",id:"pw",autocomplete:"current-password",class:"mono"});
+  const un=h("input",{id:"un",class:"mono",maxlength:"20",autocomplete:"username"});
+  const say=(c,t)=>msg.replaceChildren(h("div",{class:"msg "+c},t));
+  const go=async mode=>{
+    const email=em.value.trim(),password=pw.value,username=un.value.trim();
+    if(!email||password.length<8){say("bad","إيميل صحيح وكلمة سر 8 أحرف على الأقل.");return}
+    if(mode==="up"&&username&&!USERNAME_RE.test(username)){say("bad","اسم المستخدم: 3-20 حرف إنجليزي أو رقم أو _");return}
+    const r=mode==="up"?await db.auth.signUp({email,password,options:{data:username?{username}:{},emailRedirectTo:location.origin+location.pathname}}):await db.auth.signInWithPassword({email,password});
+    if(r.error){say("bad","ما نجحتش العملية: "+r.error.message);return}
+    if(mode==="up"&&!r.data.session)say("ok","تفقد إيميلك باش تأكد الحساب.")};
+  const google=async()=>{const r=await db.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname+"#/account"}});if(r.error)say("bad","ما بداش Google: "+r.error.message)};
+  return h("section",{},h("h2",{},"حسابي"),
+    h("div",{class:"card form"},h("h3",{},"دخول / حساب جديد"),
+      h("label",{for:"em"},"الإيميل"),em,h("label",{for:"pw"},"كلمة السر"),pw,
+      h("label",{for:"un"},"اسم المستخدم (للتسجيل الجديد، اختياري)"),un,
+      h("div",{class:"row"},h("button",{class:"primary",onclick:()=>go("in")},"دخول"),h("button",{onclick:()=>go("up")},"حساب جديد")),
+      h("div",{class:"sep"},"أو"),h("button",{class:"google-btn",type:"button",onclick:google},"المتابعة بـ Google"),msg))}
+
+/* ---------- boot ---------- */
+(async()=>{
+  if(db){
+    const r=await db.auth.getSession();S.session=r.data.session;
+    await Promise.all([loadContent(),loadMine()]);
+    db.auth.onAuthStateChange(async(ev,s)=>{S.session=s;await loadMine();route()});
+  }
+  route();
+})();
 })();
 </script></body></html>
